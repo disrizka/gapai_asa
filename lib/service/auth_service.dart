@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:gapai_asa/api/api.dart';
 import 'package:gapai_asa/model/login_response.dart';
+import 'package:gapai_asa/model/profile_model.dart';
 import 'package:gapai_asa/model/register_model.dart';
 import 'package:http/http.dart' as http;
 
@@ -45,18 +46,18 @@ class AuthService {
     }
   }
 
-  // Future<ProfileResponse> getProfile(String? token) async {
-  //   final response = await http.get(
-  //     Uri.parse('${Endpoint.baseUrlApi}/api/profile'),
-  //     headers: {'Accept': 'application/json', 'Authorization': 'Bearer $token'},
-  //   );
+  Future<ProfileResponse> getProfile(String? token) async {
+    final response = await http.get(
+      Uri.parse('${Endpoint.baseUrlApi}/api/profile'),
+      headers: {'Accept': 'application/json', 'Authorization': 'Bearer $token'},
+    );
 
-  //   if (response.statusCode == 200) {
-  //     return ProfileResponse.fromJson(jsonDecode(response.body));
-  //   } else {
-  //     throw Exception(
-  //       "Gagal ambil profil: ${jsonDecode(response.body)['message']}",
-  //     );
-  //   }
-  // }
+    if (response.statusCode == 200) {
+      return ProfileResponse.fromJson(jsonDecode(response.body));
+    } else {
+      throw Exception(
+        "Gagal ambil profil: ${jsonDecode(response.body)['message']}",
+      );
+    }
+  }
 }

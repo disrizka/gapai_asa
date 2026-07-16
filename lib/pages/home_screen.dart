@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:gapai_asa/pages/login_screen.dart';
+import 'package:gapai_asa/pages/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final String? currentToken;
@@ -13,13 +15,13 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
 
-  // void _handleLogout() {
-  //   Navigator.pushAndRemoveUntil(
-  //     context,
-  //     MaterialPageRoute(builder: (_) => const LoginScreen()),
-  //     (route) => false,
-  //   );
-  // }
+  void _handleLogout() {
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => const LoginScreen()),
+      (route) => false,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,41 +29,41 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text("Gapai asa"),
         actions: [
-          // IconButton(
-          //   icon: const Icon(Icons.logout),
-          //   tooltip: "Logout",
-          //   onPressed: _handleLogout,
-          // ),
+          IconButton(
+            icon: const Icon(Icons.logout),
+            tooltip: "Logout",
+            onPressed: _handleLogout,
+          ),
         ],
       ),
       body: SafeArea(child: DashboardView(currentToken: widget.currentToken)),
-      // bottomNavigationBar: BottomNavigationBar(
-      //   currentIndex: _currentIndex,
-      //   onTap: (index) {
-      //     if (index == 1) {
-      //       Navigator.push(
-      //         context,
-      //         MaterialPageRoute(
-      //           builder: (_) =>
-      //               ProfileScreen(currentToken: widget.currentToken),
-      //         ),
-      //       ).then((_) {
-      //         setState(() => _currentIndex = 0);
-      //       });
-      //     } else {
-      //       setState(() => _currentIndex = index);
-      //     }
-      //   },
-      //   selectedItemColor: Colors.green,
-      //   unselectedItemColor: Colors.grey,
-      //   items: const [
-      //     BottomNavigationBarItem(
-      //       icon: Icon(Icons.dashboard),
-      //       label: 'Dashboard',
-      //     ),
-      //     BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-      //   ],
-      // ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: (index) {
+          if (index == 1) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) =>
+                    ProfileScreen(currentToken: widget.currentToken),
+              ),
+            ).then((_) {
+              setState(() => _currentIndex = 0);
+            });
+          } else {
+            setState(() => _currentIndex = index);
+          }
+        },
+        selectedItemColor: Colors.green,
+        unselectedItemColor: Colors.grey,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.dashboard),
+            label: 'Dashboard',
+          ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+        ],
+      ),
     );
   }
 }
@@ -92,13 +94,7 @@ class DashboardView extends StatelessWidget {
               Expanded(
                 child: InkWell(
                   onTap: () {
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //     builder: (_) =>
-                    //         CheckinScreen(currentToken: currentToken),
-                    //   ),
-                    // );
+              
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 24),
@@ -129,13 +125,7 @@ class DashboardView extends StatelessWidget {
               Expanded(
                 child: InkWell(
                   onTap: () {
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //     builder: (_) =>
-                    //         CheckoutScreen(currentToken: currentToken),
-                    //   ),
-                    // );
+                 
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 24),
