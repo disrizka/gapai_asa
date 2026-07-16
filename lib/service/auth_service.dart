@@ -60,4 +60,70 @@ class AuthService {
       );
     }
   }
+
+  Future<Map<String, dynamic>> checkin({
+    required double lat,
+    required double lng,
+    required String address,
+    required String? token,
+  }) async {
+    final url = Uri.parse('${Endpoint.baseUrlApi}/api/absen/check-in');
+
+    final response = await http.post(
+      url,
+      headers: {'Accept': 'application/json', 'Authorization': 'Bearer $token'},
+      body: ({
+        "check_in_lat": "$lat",
+        "check_in_lng": "$lng",
+        "check_in_location": "$lat, $lng",
+        "check_in_address": address,
+      }),
+    );
+
+    print("STATUS CODE: ${response.statusCode}");
+    print("BODY: ${response.body}");
+
+    if (response.statusCode == 200) {
+      try {
+        return jsonDecode(response.body);
+      } catch (e) {
+        throw Exception("Format JSON tidak valid: $e");
+      }
+    } else {
+      throw Exception("${jsonDecode(response.body)["message"]}");
+    }
+  }
+
+  Future<Map<String, dynamic>> checkout({
+    required double lat,
+    required double lng,
+    required String address,
+    required String? token,
+  }) async {
+    final url = Uri.parse('${Endpoint.baseUrlApi}/api/absen/check-out');
+
+    final response = await http.post(
+      url,
+      headers: {'Accept': 'application/json', 'Authorization': 'Bearer $token'},
+      body: ({
+        "check_out_lat": "$lat",
+        "check_out_lng": "$lng",
+        "check_out_location": "$lat, $lng",
+        "check_out_address": address,
+      }),
+    );
+
+    print("STATUS CODE: ${response.statusCode}");
+    print("BODY: ${response.body}");
+
+    if (response.statusCode == 200) {
+      try {
+        return jsonDecode(response.body);
+      } catch (e) {
+        throw Exception("Format JSON tidak valid: $e");
+      }
+    } else {
+      throw Exception("${jsonDecode(response.body)["message"]}");
+    }
+  }
 }

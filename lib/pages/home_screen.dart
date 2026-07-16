@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:gapai_asa/pages/checkin_screen.dart';
+import 'package:gapai_asa/pages/checkout_screen.dart';
 import 'package:gapai_asa/pages/login_screen.dart';
 import 'package:gapai_asa/pages/profile_screen.dart';
 
@@ -94,7 +96,13 @@ class DashboardView extends StatelessWidget {
               Expanded(
                 child: InkWell(
                   onTap: () {
-              
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            CheckinScreen(currentToken: currentToken),
+                      ),
+                    );
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 24),
@@ -121,11 +129,16 @@ class DashboardView extends StatelessWidget {
               ),
               const SizedBox(width: 16),
 
-              // Tombol Check Out
               Expanded(
                 child: InkWell(
                   onTap: () {
-                 
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            CheckoutScreen(currentToken: currentToken),
+                      ),
+                    );
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 24),
